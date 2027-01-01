@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow"><span class="eyebrow-line"></span> Contact</p>
+    <h1 class="page-title">Get in <span class="text-red">touch.</span></h1>
+    <p class="page-lead">Got a question, a fan message, or a fictional problem? Drop us a line. The gang reads everything (eventually).</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-grid">
+    <div class="contact-main reveal">
+      {% if sent %}
+      <div class="send-success">
+        <div class="confirm-icon">✓</div>
+        <h2>Message received.</h2>
+        <p class="body-text">Your message has been dramatically delivered to the Gunda Gardi desk. This is a demo form — no real message was stored or sent.</p>
+        <a href="{% url 'contact' %}" class="btn btn-outline" style="margin-top:1rem;">Send another</a>
+      </div>
+      {% else %}
+      <form class="contact-form" method="post" action="{% url 'contact' %}">
+        {% csrf_token %}
+        <div class="form-row">
+          <label class="field">
+            <span>Name</span>
+            <input type="text" name="name" placeholder="Your name" required>
+          </label>
+          <label class="field">
+            <span>Email address</span>
+            <input type="email" name="email" placeholder="you@example.com" required>
+          </label>
+        </div>
+        <label class="field">
+          <span>Subject</span>
+          <input type="text" name="subject" placeholder="What's this about?" required>
+        </label>
+        <label class="field">
+          <span>Message</span>
+          <textarea name="message" rows="6" placeholder="Write your message..." required></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+        <p class="form-note">* Demo form. Messages are not stored or transmitted. For real emergencies, contact your local authorities.</p>
+      </form>
+      {% endif %}
+    </div>
+
+    <div class="contact-side reveal">
+      <div class="aside-card">
+        <p class="aside-label">The Desk</p>
+        <h3 class="aside-title">Gunda Gardi HQ</h3>
+        <p class="aside-text">Gulaabganj (fictional)<br>Somewhere in the 90s</p>
+        <div class="aside-rule"></div>
+        <p class="aside-label">Email</p>
+        <p class="aside-text">hello@gundagardi.example</p>
+        <div class="aside-rule"></div>
+        <p class="aside-label">Hours</p>
+        <p class="aside-text">Mon–Sun: Whenever the drama calls</p>
+      </div>
+
+      <div class="aside-card">
+        <p class="aside-label">Follow the madness</p>
+        <div class="contact-socials">
+          <a href="#" class="contact-social-link"><span class="contact-social-icon">IG</span> Instagram <span class="muted">(demo)</span></a>
+          <a href="#" class="contact-social-link"><span class="contact-social-icon">YT</span> YouTube <span class="muted">(demo)</span></a>
+          <a href="#" class="contact-social-link"><span class="contact-social-icon">X</span> X / Twitter <span class="muted">(demo)</span></a>
+          <a href="https://www.netflix.com/title/81313531" target="_blank" rel="noopener" class="contact-social-link"><span class="contact-social-icon">N</span> Netflix</a>
+        </div>
+      </div>
+
+      <div class="aside-card">
+        <p class="aside-label">FAQ</p>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Is Gunda Gardi real?</summary>
+            <p>No. It's a fictional, comedic promotional concept inspired by <em>Guns &amp; Gulaabs</em>.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I actually book a service?</summary>
+            <p>You can try the fictional demo on any service page — but no real services are provided.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Where can I watch the series?</summary>
+            <p>Guns &amp; Gulaabs is streaming on Netflix.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

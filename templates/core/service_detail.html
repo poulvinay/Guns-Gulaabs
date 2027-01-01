@@ -1,0 +1,162 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-hero service-hero" style="--accent: {{ service.accent }};">
+  <div class="container">
+    <a href="{% url 'services' %}" class="back-link">← All Services</a>
+    <div class="service-hero-grid">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> {{ service.tag }}</p>
+        <h1 class="page-title">{{ service.name }}</h1>
+        <p class="service-hero-tagline">{{ service.tagline }}</p>
+        <p class="page-lead">{{ service.short }}</p>
+        <div class="hero-actions">
+          <a href="#book-demo" class="btn btn-primary">Book This Package (Fictional)</a>
+          <a href="{% url 'how_it_works' %}" class="btn btn-ghost">How it works</a>
+        </div>
+      </div>
+      <div class="service-hero-visual">
+        <div class="service-badge-big">
+          <span class="service-badge-icon">{{ service.icon }}</span>
+          <span class="service-badge-name">{{ service.name }}</span>
+          <span class="service-badge-tag">{{ service.tag }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container detail-grid">
+    <div class="detail-main">
+      <div class="detail-block reveal">
+        <p class="eyebrow"><span class="eyebrow-line"></span> About this package</p>
+        <h2 class="section-title">What you're getting into.</h2>
+        <p class="body-text">{{ service.short }}</p>
+        <p class="body-text">This package is a <strong>fictional, comedy-first experience</strong> inspired by the world of <em>Guns &amp; Gulaabs</em>. It’s built for entertainment — a slice of character-driven storytelling you can explore right here on the site.</p>
+        <div class="character-pill">
+          <span class="character-pill-label">Associated character</span>
+          <span class="character-pill-name">{{ service.character }}</span>
+        </div>
+      </div>
+
+      <div class="detail-block reveal">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Features</p>
+        <h2 class="section-title">What’s in the package.</h2>
+        <ul class="feature-list">
+          {% for f in service.features %}
+          <li class="feature-item"><span class="feature-check">✦</span><span>{{ f }}</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="detail-block reveal">
+        <p class="eyebrow"><span class="eyebrow-line"></span> How it works</p>
+        <h2 class="section-title">The (fictional) process.</h2>
+        <div class="detail-steps">
+          {% for h in service.how %}
+          <div class="detail-step">
+            <span class="detail-step-num">0{{ forloop.counter }}</span>
+            <p>{{ h }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="detail-block reveal" id="book-demo">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Fictional Booking Demo</p>
+        <h2 class="section-title">Place a “booking”.</h2>
+        <p class="body-text">For entertainment only. No real service, no real data collection, no real trouble.</p>
+        <form class="demo-form" id="demo-booking-form" onsubmit="return handleDemoBooking(event)">
+          <div class="form-row">
+            <label class="field">
+              <span>Your name (alias welcome)</span>
+              <input type="text" name="name" placeholder="e.g. Lucky" required>
+            </label>
+            <label class="field">
+              <span>Your mood</span>
+              <select name="mood">
+                <option>Curious</option>
+                <option>Dramatic</option>
+                <option>Overconfident</option>
+                <option>Just here for laughs</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">
+            <span>What’s the (fictional) situation?</span>
+            <textarea name="situation" rows="3" placeholder="Describe your fictional problem..."></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary">Confirm Fictional Booking</button>
+          <p class="form-note">* This is a demo. Nothing is actually booked. Please don’t commit crimes.</p>
+        </form>
+        <div class="booking-confirmation" id="booking-confirmation" aria-live="polite">
+          <div class="confirm-icon">✓</div>
+          <h3>Booking “Confirmed”</h3>
+          <p>Your fictional request has been received by <strong>{{ service.name }}</strong>. Our team of imaginary professionals is dramatically on it.</p>
+          <p class="confirm-case">Case No: <span id="case-no"></span></p>
+          <button class="btn btn-outline btn-small" onclick="resetDemoBooking()">Make another fake booking</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="detail-aside">
+      <div class="aside-card reveal">
+        <p class="aside-label">Package</p>
+        <h3 class="aside-title">{{ service.name }}</h3>
+        <p class="aside-text">{{ service.tag }}</p>
+        <div class="aside-rule"></div>
+        <p class="aside-label">Run by</p>
+        <p class="aside-text">{{ service.character }}</p>
+        <div class="aside-rule"></div>
+        <p class="aside-label">Price</p>
+        <p class="aside-price">₹0 <span>/ in real money</span></p>
+        <p class="aside-price-note">Costs nothing. Also delivers nothing real. Pure entertainment.</p>
+        <a href="#book-demo" class="btn btn-primary btn-block">Book (Fictional)</a>
+      </div>
+
+      <div class="aside-card reveal">
+        <p class="aside-label">FAQ</p>
+        <div class="faq-list">
+          {% for q, a in service.faq %}
+          <details class="faq-item">
+            <summary>{{ q }}</summary>
+            <p>{{ a }}</p>
+          </details>
+          {% endfor %}
+          <details class="faq-item">
+            <summary>Is any of this real?</summary>
+            <p>No. Gunda Gardi is a fictional promotional concept inspired by <em>Guns &amp; Gulaabs</em>. It’s all for fun.</p>
+          </details>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-head section-head-row reveal">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> More Packages</p>
+        <h2 class="section-title">Explore more <span class="text-red">services.</span></h2>
+      </div>
+      <a href="{% url 'services' %}" class="link-arrow">View all <span>→</span></a>
+    </div>
+    <div class="services-grid services-grid-3">
+      {% for s in others %}
+      <a class="service-card reveal" href="{% url 'service_detail' s.slug %}" style="--accent: {{ s.accent }};">
+        <div class="service-card-top">
+          <span class="service-num">✦</span>
+          <span class="service-icon">{{ s.icon }}</span>
+        </div>
+        <p class="service-tag">{{ s.tag }}</p>
+        <h3 class="service-name">{{ s.name }}</h3>
+        <p class="service-desc">{{ s.short }}</p>
+        <span class="service-cta">Explore Package <span class="arrow">→</span></span>
+        <div class="service-card-glow"></div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

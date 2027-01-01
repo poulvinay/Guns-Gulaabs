@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow"><span class="eyebrow-line"></span> Entertainment</p>
+    <h1 class="page-title">Gangster vlogs.<br><span class="text-red">Questionable content.</span></h1>
+    <p class="page-lead">When the underworld goes online, the content gets… interesting. Watch clips, moments, and character chaos.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="filter-row reveal">
+      <button class="filter-btn active" onclick="filterVideos('all', this)">All</button>
+      <button class="filter-btn" onclick="filterVideos('Gangster Diaries', this)">Gangster Diaries</button>
+      <button class="filter-btn" onclick="filterVideos('Street Stories', this)">Street Stories</button>
+      <button class="filter-btn" onclick="filterVideos('Comedy Moments', this)">Comedy Moments</button>
+      <button class="filter-btn" onclick="filterVideos('Behind the Scenes', this)">Behind the Scenes</button>
+      <button class="filter-btn" onclick="filterVideos('Original Episodes', this)">Original Episodes</button>
+    </div>
+
+    <div class="video-grid" id="video-grid">
+      {% for v in videos %}
+      <article class="video-card reveal" data-category="{{ v.category }}">
+        <div class="video-thumb">
+          <div class="video-thumb-inner">
+            <span class="video-thumb-icon">▶</span>
+            <span class="video-duration">{{ v.duration }}</span>
+          </div>
+        </div>
+        <div class="video-body">
+          <p class="video-cat">{{ v.category }}</p>
+          <h3 class="video-title">{{ v.title }}</h3>
+          <p class="video-desc">{{ v.desc }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="container promo-inline reveal">
+    <div class="promo-inline-copy">
+      <p class="eyebrow"><span class="eyebrow-line"></span> The Real Story</p>
+      <h2 class="section-title">Like the vibe?<br><span class="text-gold">Watch the series.</span></h2>
+      <p class="body-text">Guns &amp; Gulaabs is where the madness began. Romance, crime, and 90s chaos — streaming on Netflix.</p>
+      <a href="https://www.netflix.com/title/81313531" target="_blank" rel="noopener" class="btn btn-primary">Watch on Netflix</a>
+    </div>
+    <div class="promo-inline-visual">
+      <div class="series-card series-card-small">
+        <div class="series-card-inner">
+          <p class="series-netflix">NETFLIX</p>
+          <h3 class="series-title">GUNS<br>&amp;<br><span>GULAABS</span></h3>
+          <p class="series-tag">Streaming now.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

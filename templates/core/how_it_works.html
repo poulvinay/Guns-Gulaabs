@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow"><span class="eyebrow-line"></span> How It Works</p>
+    <h1 class="page-title">A simple process for<br><span class="text-red">complicated nonsense.</span></h1>
+    <p class="page-lead">From “I have a problem” to “that was hilarious” in five easy steps. No logic required.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="steps-timeline">
+      {% for step in steps %}
+      <div class="timeline-step reveal">
+        <div class="timeline-marker">
+          <span class="timeline-num">{{ step.num }}</span>
+          <span class="timeline-line"></span>
+        </div>
+        <div class="timeline-body">
+          <h2 class="timeline-title">{{ step.title }}</h2>
+          <p class="timeline-text">{{ step.text }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="container demo-grid">
+    <div class="reveal">
+      <p class="eyebrow"><span class="eyebrow-line"></span> Try a Demo</p>
+      <h2 class="section-title">Pick a vibe.<br><span class="text-gold">Get a “plan”.</span></h2>
+      <p class="body-text">This is a tiny interactive demo of the Gunda Gardi experience. Click a situation and we’ll give you a completely fictional recommendation.</p>
+      <div class="demo-choices" id="demo-choices">
+        <button class="demo-choice" data-result="ganchi" onclick="pickDemo(this)">I need “mystery energy”</button>
+        <button class="demo-choice" data-result="chandra" onclick="pickDemo(this)">I need to write a dramatic message</button>
+        <button class="demo-choice" data-result="tipu" onclick="pickDemo(this)">Something of mine is “missing”</button>
+        <button class="demo-choice" data-result="atmaram" onclick="pickDemo(this)">I want a dark funny story</button>
+        <button class="demo-choice" data-result="arjun" onclick="pickDemo(this)">I want justice (fictional)</button>
+      </div>
+    </div>
+    <div class="demo-result reveal" id="demo-result">
+      <p class="demo-result-label">Your recommendation</p>
+      <div class="demo-result-card" id="demo-result-card">
+        <div class="demo-result-icon" id="demo-result-icon">🕶️</div>
+        <h3 id="demo-result-name">Choose a situation</h3>
+        <p id="demo-result-text">Your fictional recommendation will appear here. No real gangsters involved.</p>
+        <a id="demo-result-link" href="{% url 'services' %}" class="btn btn-outline btn-small" style="margin-top:1rem;">Explore Services</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-cta-band">
+  <div class="container cta-band reveal">
+    <div>
+      <h2 class="cta-band-title">Ready to make a terrible choice?</h2>
+      <p class="body-text">The good kind of terrible. The entertaining kind.</p>
+    </div>
+    <a href="{% url 'services' %}" class="btn btn-primary">Browse Packages</a>
+  </div>
+</section>
+
+<script>
+  window.__demoMap = {
+    ganchi: {icon:'🕶️', name:'Ganchi Junior', text:'You need maximum drama with a side of confusion. Ganchi Junior will handle it with… enthusiasm.', url:'{% url "service_detail" "ganchi-junior" %}'},
+    chandra: {icon:'💌', name:'Chandralekha', text:'Your feelings are big. Your English can be small. Chandralekha will craft a message that hits the heart.', url:'{% url "service_detail" "chandralekha" %}'},
+    tipu: {icon:'🔎', name:'Tipu Pana', text:'Missing something? Tipu Pana will open a file, follow the “clues,” and recover a great story.', url:'{% url "service_detail" "tipu-pana" %}'},
+    atmaram: {icon:'🕯️', name:'Atmaram', text:'You want spooky-funny chaos. Atmaram has a tale from the dark side (with a punchline).', url:'{% url "service_detail" "atmaram" %}'},
+    arjun: {icon:'⚖️', name:'Officer Arjun Verma', text:'You want order after the madness. Officer Arjun Verma brings the fictional justice arc.', url:'{% url "service_detail" "officer-arjun-verma" %}'}
+  };
+</script>
+{% endblock %}

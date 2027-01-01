@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow"><span class="eyebrow-line"></span> Crime &amp; Justice</p>
+    <h1 class="page-title">Every mess has<br><span class="text-red">a file.</span></h1>
+    <p class="page-lead">A fictional case desk where stories get tracked, chaos gets documented, and justice gets the last word (with drama).</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow"><span class="eyebrow-line"></span> Case Dashboard</p>
+      <h2 class="section-title">The <span class="text-gold">fictional</span> files.</h2>
+      <p class="section-lead">Sample cases for storytelling and entertainment. Not real reports.</p>
+    </div>
+
+    <div class="case-grid">
+      {% for c in cases %}
+      <article class="case-card reveal">
+        <div class="case-card-top">
+          <span class="case-id">{{ c.id }}</span>
+          <span class="case-status {% if 'Resolved' in c.status %}status-resolved{% elif 'Open' in c.status %}status-open{% else %}status-review{% endif %}">{{ c.status }}</span>
+        </div>
+        <h3 class="case-title">{{ c.title }}</h3>
+        <p class="case-level"><span class="muted">Chaos level:</span> {{ c.level }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="container justice-grid">
+    <div class="reveal">
+      <p class="eyebrow"><span class="eyebrow-line"></span> The Justice Angle</p>
+      <h2 class="section-title">Stories need<br><span class="text-gold">an ending.</span></h2>
+      <p class="body-text">In the world of Gunda Gardi, every wild package eventually meets its counterweight: <strong>Officer Arjun Verma</strong>. The fictional justice desk brings accountability, awareness, and closure to the chaos.</p>
+      <p class="body-text">This module is designed as a storytelling device — a reminder that behind the comedy is a world where actions have consequences.</p>
+      <a href="{% url 'service_detail' 'officer-arjun-verma' %}" class="btn btn-outline" style="margin-top:1.2rem;">Meet Officer Arjun Verma</a>
+    </div>
+    <div class="reveal">
+      <div class="report-card">
+        <p class="report-label">Awareness &amp; Safety Note</p>
+        <h3 class="report-title">Got a real concern?</h3>
+        <p class="body-text">This website is <strong>not</strong> for reporting real crimes or collecting sensitive information. It’s a fictional entertainment experience.</p>
+        <p class="body-text">If you or someone else is in danger or needs help, please contact your local emergency services or authorities directly.</p>
+        <div class="report-actions">
+          <a href="{% url 'contact' %}" class="btn btn-outline btn-small">Contact (general)</a>
+        </div>
+        <p class="report-disclaimer">No real case data is collected, stored, or shared through this page.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,235 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-smoke hero-smoke-a"></div>
+    <div class="hero-smoke hero-smoke-b"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow hero-eyebrow"><span class="eyebrow-line"></span> A Netflix-inspired fictional experience</p>
+      <p class="hero-kicker">WELCOME TO THE FAMILY BUSINESS</p>
+      <h1 class="hero-title">
+        <span class="hero-title-top">GUNDA</span>
+        <span class="hero-title-bottom">GARDI</span>
+      </h1>
+      <p class="hero-tagline">Gangster Services. <span class="text-red">Now Just One Click Away.</span></p>
+      <p class="hero-lead">Why handle your <em>totally fictional</em> problems the old-fashioned way? Step into a world of drama, dark humour, and questionable professionalism — all wrapped in a slick digital experience.</p>
+      <div class="hero-actions">
+        <a href="{% url 'services' %}" class="btn btn-primary">Explore Our Services</a>
+        <a href="https://www.netflix.com/title/81313531" target="_blank" rel="noopener" class="btn btn-ghost">
+          <span class="play-icon" aria-hidden="true">▶</span> Watch the Series
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">05</span><span class="stat-label">Service Packages</span></div>
+        <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Fictional</span></div>
+        <div class="stat"><span class="stat-num">0</span><span class="stat-label">Real Crimes</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="poster-frame">
+        <div class="poster-inner">
+          <div class="poster-topline">THE BUSINESS IS OPEN</div>
+          <div class="poster-icon">🔫</div>
+          <div class="poster-title">GUNDA<br><span>GARDI</span></div>
+          <div class="poster-sub">A GANGSTER SERVICE MARKETPLACE</div>
+          <div class="poster-stamp">FICTIONAL</div>
+          <div class="poster-bottom">
+            <span>EST. 90s</span>
+            <span class="poster-rose">✦</span>
+            <span>GULGANCH</span>
+          </div>
+        </div>
+        <div class="poster-corner poster-corner-tl"></div>
+        <div class="poster-corner poster-corner-br"></div>
+      </div>
+      <div class="hero-float hero-float-a">“Professionalism, but make it gangster.”</div>
+      <div class="hero-float hero-float-b">☏ Bookings now open*</div>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#intro" aria-label="Scroll down"><span class="scroll-line"></span><span>Scroll</span></a>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>GUNDA GARDI</span><span class="marq-star">✦</span>
+    <span>GANGSTER SERVICES</span><span class="marq-star">✦</span>
+    <span>100% FICTIONAL</span><span class="marq-star">✦</span>
+    <span>NO REAL CRIMES</span><span class="marq-star">✦</span>
+    <span>PURE ENTERTAINMENT</span><span class="marq-star">✦</span>
+    <span>INSPIRED BY GUNS &amp; GULAABS</span><span class="marq-star">✦</span>
+    <span>GUNDA GARDI</span><span class="marq-star">✦</span>
+    <span>GANGSTER SERVICES</span><span class="marq-star">✦</span>
+    <span>100% FICTIONAL</span><span class="marq-star">✦</span>
+    <span>NO REAL CRIMES</span><span class="marq-star">✦</span>
+    <span>PURE ENTERTAINMENT</span><span class="marq-star">✦</span>
+    <span>INSPIRED BY GUNS &amp; GULAABS</span><span class="marq-star">✦</span>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section class="section section-intro" id="intro">
+  <div class="container intro-grid">
+    <div class="intro-visual reveal">
+      <div class="intro-card">
+        <div class="intro-card-inner">
+          <p class="intro-card-label">The Origin Story</p>
+          <h3 class="intro-card-title">A Don. A Dream.<br><span class="text-red">A Digital Platform.</span></h3>
+          <div class="intro-card-rule"></div>
+          <p class="intro-card-quote">“I have money. I have power. I have respect. But do I have… a website?”</p>
+          <p class="intro-card-by">— A very bored gangster</p>
+        </div>
+      </div>
+    </div>
+    <div class="intro-copy reveal">
+      <p class="eyebrow"><span class="eyebrow-line"></span> The Big Idea</p>
+      <h2 class="section-title">The gangster world,<br><span class="text-gold">now online.</span></h2>
+      <p class="lead">Once upon a time in Gulaabganj, a powerful gangster had everything — except a new business idea. Then it hit him: what if the old-school gangster life went digital?</p>
+      <p class="body-text">Welcome to <strong>Gunda Gardi</strong> — a fictional marketplace where legendary characters offer wildly unnecessary “services” with maximum drama and minimum sense. It’s absurd. It’s cinematic. It’s a love letter to the chaotic world of <em>Guns &amp; Gulaabs</em>.</p>
+      <div class="intro-points">
+        <div class="intro-point"><span class="point-mark">01</span><span>Built by gangsters (fictional ones).</span></div>
+        <div class="intro-point"><span class="point-mark">02</span><span>Powered by drama, comedy, and bad decisions.</span></div>
+        <div class="intro-point"><span class="point-mark">03</span><span>Made for fans who love the madness.</span></div>
+      </div>
+      <a href="{% url 'about' %}" class="link-arrow">Read our story <span>→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section section-services" id="packages">
+  <div class="container">
+    <div class="section-head section-head-row reveal">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> Our Packages</p>
+        <h2 class="section-title">Services you didn't know<br>you <span class="text-red">didn't need.</span></h2>
+      </div>
+      <p class="section-lead">Five packages. Five personalities. Zero real-world usefulness. Maximum entertainment.</p>
+    </div>
+
+    <div class="services-grid">
+      {% for s in services %}
+      <a class="service-card reveal" href="{% url 'service_detail' s.slug %}" style="--accent: {{ s.accent }};">
+        <div class="service-card-top">
+          <span class="service-num">0{{ forloop.counter }}</span>
+          <span class="service-icon">{{ s.icon }}</span>
+        </div>
+        <p class="service-tag">{{ s.tag }}</p>
+        <h3 class="service-name">{{ s.name }}</h3>
+        <p class="service-desc">{{ s.short }}</p>
+        <span class="service-cta">Explore Package <span class="arrow">→</span></span>
+        <div class="service-card-glow"></div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="section section-why">
+  <div class="container">
+    <div class="section-head section-head-center reveal">
+      <p class="eyebrow eyebrow-center"><span class="eyebrow-line"></span> Why Choose Us <span class="eyebrow-line"></span></p>
+      <h2 class="section-title">A business like <span class="text-gold">no other.</span></h2>
+      <p class="section-lead">We’re not saying we’re the best. We’re saying we’re the only ones doing… whatever this is.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon">🎬</div>
+        <h3>Gangster-Style Presentation</h3>
+        <p>A cinematic, retro crime-world experience that feels like stepping into the show.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🎭</div>
+        <h3>Character-Driven Entertainment</h3>
+        <p>Every package is powered by unforgettable personalities and absurd situations.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🖱️</div>
+        <h3>Simple Digital Interface</h3>
+        <p>A modern, slick platform for the most old-school “business” imaginable.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">😂</div>
+        <h3>Unexpected Humour</h3>
+        <p>Dark comedy, drama, and punchlines around every corner. No dull moments.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS TEASER -->
+<section class="section section-steps-teaser">
+  <div class="container steps-teaser-grid">
+    <div class="reveal">
+      <p class="eyebrow"><span class="eyebrow-line"></span> How It Works</p>
+      <h2 class="section-title">Three steps to<br><span class="text-red">total chaos.</span></h2>
+      <p class="body-text">No paperwork. No logic. Just pick a package and let the fictional madness begin.</p>
+      <a href="{% url 'how_it_works' %}" class="btn btn-outline" style="margin-top:1.5rem;">See the full process</a>
+    </div>
+    <div class="steps-mini">
+      <div class="step-mini reveal">
+        <span class="step-mini-num">01</span>
+        <div><h4>Explore the packages</h4><p>Find the service that matches your brand of chaos.</p></div>
+      </div>
+      <div class="step-mini reveal">
+        <span class="step-mini-num">02</span>
+        <div><h4>Pick your character</h4><p>Each package comes with a personality. Handle with care.</p></div>
+      </div>
+      <div class="step-mini reveal">
+        <span class="step-mini-num">03</span>
+        <div><h4>Enjoy the madness</h4><p>Get a fictional confirmation and a great story to tell.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERIES PROMO -->
+<section class="section section-promo">
+  <div class="promo-bg" aria-hidden="true">
+    <div class="promo-glow promo-glow-a"></div>
+    <div class="promo-glow promo-glow-b"></div>
+  </div>
+  <div class="container promo-inner">
+    <div class="promo-copy reveal">
+      <p class="eyebrow"><span class="eyebrow-line"></span> The Series</p>
+      <h2 class="promo-title">Enter the world of<br><span class="text-gold">Guns &amp; Gulaabs.</span></h2>
+      <p class="promo-lead">A tale of love, crime, and chaos in the 90s. Where gangsters have feelings, mechanics have secrets, and nothing goes according to plan.</p>
+      <p class="body-text">This website is a fictional promotional concept inspired by the madness of the series. Dive into the real story on Netflix.</p>
+      <div class="promo-actions">
+        <a href="https://www.netflix.com/title/81313531" target="_blank" rel="noopener" class="btn btn-primary">Watch on Netflix</a>
+        <a href="{% url 'entertainment' %}" class="btn btn-ghost">Explore Entertainment</a>
+      </div>
+      <p class="promo-meta">Starring Rajkummar Rao · Dulquer Salmaan · Adarsh Gourav · and more</p>
+    </div>
+    <div class="promo-visual reveal">
+      <div class="series-card">
+        <div class="series-card-inner">
+          <p class="series-netflix">NETFLIX</p>
+          <p class="series-presents">PRESENTS</p>
+          <h3 class="series-title">GUNS<br>&amp;<br><span>GULAABS</span></h3>
+          <div class="series-rule"></div>
+          <p class="series-tag">A story of love, crime &amp; chaos.</p>
+          <p class="series-era">THE 90s NEVER LOOKED THIS DANGEROUS</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="section section-final-cta">
+  <div class="container final-cta-inner reveal">
+    <p class="eyebrow eyebrow-center"><span class="eyebrow-line"></span> Ready? <span class="eyebrow-line"></span></p>
+    <h2 class="final-cta-title">Your problem. <span class="text-red">Our drama.</span></h2>
+    <p class="section-lead">Pick a package. Meet a character. Get a story worth telling.</p>
+    <a href="{% url 'services' %}" class="btn btn-primary btn-lg">Browse All Services</a>
+  </div>
+</section>
+
+{% endblock %}

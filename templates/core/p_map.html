@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow"><span class="eyebrow-line"></span> P-Map</p>
+    <h1 class="page-title">The most suspicious<br><span class="text-red">map in town.</span></h1>
+    <p class="page-lead">A fictional “police map” for storytelling, case markers, and dramatic detective energy. Not real. Not operational. Very filmy.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container pmap-grid">
+    <div class="pmap-board reveal">
+      <div class="pmap-board-head">
+        <span class="pmap-board-title">GULAABGANJ — FICTIONAL ZONE MAP</span>
+        <span class="pmap-board-badge">DEMO / STORY ONLY</span>
+      </div>
+      <div class="pmap-canvas" id="pmap-canvas">
+        <div class="pmap-gridlines" aria-hidden="true"></div>
+        <div class="pmap-label pmap-label-n">N</div>
+        <div class="pmap-road pmap-road-h" style="top:35%;"></div>
+        <div class="pmap-road pmap-road-h" style="top:65%;"></div>
+        <div class="pmap-road pmap-road-v" style="left:30%;"></div>
+        <div class="pmap-road pmap-road-v" style="left:68%;"></div>
+        <div class="pmap-zone" style="left:8%;top:12%;width:28%;height:30%;">OLD TOWN</div>
+        <div class="pmap-zone" style="left:52%;top:10%;width:36%;height:28%;">GULAAB NAGAR</div>
+        <div class="pmap-zone" style="left:10%;top:58%;width:32%;height:28%;">MILL AREA</div>
+        <div class="pmap-zone" style="left:58%;top:55%;width:30%;height:30%;">CINEMA GALLI</div>
+        {% for m in markers %}
+        <button class="pmap-marker {% if 'Station' in m.type %}marker-station{% else %}marker-case{% endif %}"
+          style="left: {{ m.x }}%; top: {{ m.y }}%;"
+          data-name="{{ m.name }}" data-type="{{ m.type }}" data-status="{{ m.status }}"
+          onclick="selectMarker(this)" aria-label="{{ m.name }}">
+          <span class="marker-dot"></span>
+          <span class="marker-pulse"></span>
+        </button>
+        {% endfor %}
+      </div>
+      <div class="pmap-legend">
+        <span class="legend-item"><span class="legend-dot legend-dot-red"></span> Police Station (fictional)</span>
+        <span class="legend-item"><span class="legend-dot legend-dot-gold"></span> Case / Story Marker</span>
+      </div>
+    </div>
+
+    <div class="pmap-side reveal">
+      <div class="aside-card">
+        <p class="aside-label">Selected location</p>
+        <h3 class="aside-title" id="marker-name">Click a marker</h3>
+        <p class="aside-text" id="marker-type">Choose a point on the map to see its fictional file.</p>
+        <div class="aside-rule"></div>
+        <p class="aside-label">Status</p>
+        <p class="aside-text" id="marker-status">—</p>
+      </div>
+
+      <div class="aside-card">
+        <p class="aside-label">Case files</p>
+        <div class="marker-list">
+          {% for m in markers %}
+          <button class="marker-list-item" onclick="selectMarkerByIndex({{ forloop.counter0 }})">
+            <span class="marker-list-dot {% if 'Station' in m.type %}dot-red{% else %}dot-gold{% endif %}"></span>
+            <span class="marker-list-name">{{ m.name }}</span>
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="pmap-warning">
+        <strong>Important:</strong> This map is fictional and for entertainment/storytelling only. It does not show real police locations, patrols, checkpoints, or operational information.
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

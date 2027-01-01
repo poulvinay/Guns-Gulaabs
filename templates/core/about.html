@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow"><span class="eyebrow-line"></span> About Us</p>
+    <h1 class="page-title">Every empire starts with<br><span class="text-red">a bad idea.</span></h1>
+    <p class="page-lead">The story of how a bored gangster turned his “talents” into a digital platform nobody asked for.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container about-story-grid">
+    <div class="about-story-copy reveal">
+      <p class="eyebrow"><span class="eyebrow-line"></span> Our Story</p>
+      <h2 class="section-title">From the streets<br>to the <span class="text-gold">screen.</span></h2>
+      <p class="lead">He had money. He had influence. He had a reputation that made people nervous. But something was missing.</p>
+      <p class="body-text">Our founder — a legendary (and fictional) gangster — looked at his life and felt… bored. The same old business. The same old chaos. No innovation. No “brand.”</p>
+      <p class="body-text">Then came the lightbulb moment: <strong>what if gangster services went digital?</strong> A platform. A marketplace. A place where drama could be booked with a click. And so, <em>Gunda Gardi</em> was born — the world’s most unnecessary startup.</p>
+      <p class="body-text">Today, Gunda Gardi brings together the most colourful characters from the underworld to offer services you never needed, in ways you’ll never forget.</p>
+    </div>
+    <div class="about-story-card reveal">
+      <div class="manifesto-card">
+        <p class="manifesto-label">The Gunda Gardi Manifesto</p>
+        <ul class="manifesto-list">
+          <li><span class="manifesto-bullet">✦</span><span>We believe every problem deserves a dramatic solution.</span></li>
+          <li><span class="manifesto-bullet">✦</span><span>We believe professionalism and chaos can coexist.</span></li>
+          <li><span class="manifesto-bullet">✦</span><span>We believe in simple English and strong feelings.</span></li>
+          <li><span class="manifesto-bullet">✦</span><span>We believe nothing here should be taken seriously.</span></li>
+        </ul>
+        <div class="manifesto-stamp">100% FICTIONAL</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-head section-head-center reveal">
+      <p class="eyebrow eyebrow-center"><span class="eyebrow-line"></span> Vision &amp; Mission <span class="eyebrow-line"></span></p>
+      <h2 class="section-title">What we stand for.<br><span class="text-gold">(Sort of.)</span></h2>
+    </div>
+    <div class="vision-grid">
+      <div class="vision-card reveal">
+        <p class="vision-label">Our Vision</p>
+        <h3>To make the gangster world go digital.</h3>
+        <p>One click, one package, one dramatic story at a time. We’re building the most entertaining (and least practical) marketplace on the internet.</p>
+      </div>
+      <div class="vision-card reveal">
+        <p class="vision-label">Our Mission</p>
+        <h3>To turn chaos into a customer experience.</h3>
+        <p>We bring character, comedy, and cinematic storytelling to every fictional “service” — so fans can step inside the world of Guns &amp; Gulaabs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow"><span class="eyebrow-line"></span> Meet the Gang</p>
+      <h2 class="section-title">The minds behind<br><span class="text-red">the madness.</span></h2>
+      <p class="section-lead">A team of unforgettable characters, each running a department nobody should run.</p>
+    </div>
+    <div class="team-grid">
+      {% for m in team %}
+      <div class="team-card reveal">
+        <div class="team-avatar">
+          <span class="team-avatar-text">{{ m.name|slice:":1" }}</span>
+        </div>
+        <p class="team-role">{{ m.role }}</p>
+        <h3 class="team-name">{{ m.name }}</h3>
+        <p class="team-note">{{ m.note }}</p>
+      </div>
+      {% endfor %}
+      <div class="team-card reveal team-card-accent">
+        <div class="team-avatar team-avatar-red">
+          <span class="team-avatar-text">?</span>
+        </div>
+        <p class="team-role">You?</p>
+        <h3 class="team-name">The Next Customer</h3>
+        <p class="team-note">Brave enough to explore a package? The gang is waiting (fictionally).</p>
+        <a href="{% url 'services' %}" class="link-arrow" style="margin-top:1rem;">See services <span>→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-cta-band">
+  <div class="container cta-band reveal">
+    <div>
+      <h2 class="cta-band-title">Want to know what we actually do?</h2>
+      <p class="body-text">Spoiler: it’s complicated. And hilarious.</p>
+    </div>
+    <a href="{% url 'services' %}" class="btn btn-primary">Explore Services</a>
+  </div>
+</section>
+{% endblock %}

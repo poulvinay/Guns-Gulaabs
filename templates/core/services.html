@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow"><span class="eyebrow-line"></span> Our Services</p>
+    <h1 class="page-title">Five packages.<br><span class="text-red">Zero guarantees.</span></h1>
+    <p class="page-lead">Choose your flavour of fictional chaos. Each service is run by a character with a very unique approach to “business.”</p>
+  </div>
+</section>
+
+<section class="section" id="packages">
+  <div class="container">
+    <div class="services-list">
+      {% for s in services %}
+      <article class="service-row reveal" style="--accent: {{ s.accent }};">
+        <div class="service-row-visual">
+          <div class="service-row-icon">{{ s.icon }}</div>
+          <span class="service-row-num">0{{ forloop.counter }}</span>
+        </div>
+        <div class="service-row-body">
+          <p class="service-tag">{{ s.tag }}</p>
+          <h2 class="service-row-name">{{ s.name }}</h2>
+          <p class="service-row-desc">{{ s.short }}</p>
+          <p class="service-row-char"><span class="muted">Run by</span> {{ s.character }}</p>
+        </div>
+        <div class="service-row-action">
+          <a href="{% url 'service_detail' s.slug %}" class="btn btn-outline">View Package</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="container narrow-center reveal">
+    <p class="eyebrow eyebrow-center"><span class="eyebrow-line"></span> Not Sure? <span class="eyebrow-line"></span></p>
+    <h2 class="section-title">Not sure which disaster<br>to <span class="text-gold">pick?</span></h2>
+    <p class="section-lead">Start with the story. See how the whole ridiculous operation works.</p>
+    <div style="margin-top:1.8rem;">
+      <a href="{% url 'how_it_works' %}" class="btn btn-primary">How It Works</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
